@@ -5,7 +5,7 @@ Donate link: https://github.com/sponsors/r-martins
 Requires at least: 4.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.2.0
+Stable tag: 5.2.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Receba no PagBank, MercadoPago ou outro banco com PIX, Cartão de Crédito, Recorrência + Envio Fácil com Taxas Ainda Menores a partir de 0,60%.
@@ -228,7 +228,12 @@ Sim! Você pode [configurar descontos percentuais ou fixos](https://ajuda.pbinte
 
 == Changelog ==
 
+= 5.2.1 =
+* Correção: no checkout em Blocos com 3DS, se a autenticação falha e o comprador corrige o nome (ou outros dados de cobrança) e tenta de novo, a segunda tentativa passa a enviar os valores atuais do formulário — antes podia reutilizar dados antigos em memória.
+* Segurança: sanitiza e escapa bandeira/dados de cartão vindos do webhook nas telas de pedido, admin e assinatura (mitiga stored XSS).
+
 = 5.2.0 =
+* Novidade: pagamento recorrente com PIX (Vindi) — e-mail com link para o assinante gerar o código PIX, com lembretes e aviso de atraso.
 * Melhoria: no modo “Até X parcelas sem juros dependendo do valor da parcela”, é possível limitar o máximo de parcelas sem juros (cartão e Checkout PB). Filtro `pagbank_max_installments_no_interest` para customização.
 * Correção: no checkout em Blocos, cartão recusado passa a exibir o motivo da recusa (em vez de mensagem genérica); nova tentativa limpa o aviso anterior e chega ao gateway.
 * Correção: após uma tentativa com cartão salvo, escolher cartão novo no mesmo pedido rascunho não reutiliza mais o perfil antigo na cobrança o que poderia causar falha no pagamento novamente e perda de vendas.
